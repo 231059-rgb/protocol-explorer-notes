@@ -14,10 +14,13 @@
   h2 { font-size: 1.5em; margin: 25px 0 15px; color: var(--accent); }
   .content-box { background: var(--surface); border: 2px solid var(--accent-light); border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px var(--shadow); margin-bottom: 30px; }
   p { margin-bottom: 15px; color: var(--text-muted); }
+  
+  /* Красивая розовая таблица */
   table { width: 100%; border-collapse: collapse; margin: 20px 0; background: var(--surface); border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px var(--shadow); font-size: 0.9em; }
   th, td { padding: 12px 15px; border-bottom: 1px solid var(--accent-light); text-align: left; }
   th { background: var(--accent-light); color: var(--accent-dark); font-weight: 800; }
   tr:hover { background: #fff5f8; }
+  
   code { background: var(--accent-light); color: var(--accent-dark); padding: 2px 6px; border-radius: 4px; font-weight: 600; }
   a { color: var(--accent); text-decoration: none; font-weight: bold; }
   a:hover { color: var(--accent-dark); }
@@ -33,6 +36,7 @@
   <div class="content-box">
     <p>Сценарий из симулятора: пользователь открывает <code>http://www.example.com</code>.<br>
     Клиент: <code>192.168.1.10</code>. DNS: <code>8.8.8.8</code>. Сервер: <code>203.0.113.10</code>.</p>
+    
     <table>
       <tr><th>№</th><th>Время</th><th>Откуда</th><th>Куда</th><th>Протокол</th><th>Что происходит</th><th>Размер</th></tr>
       <tr><td>1</td><td>0.000s</td><td>192.168.1.10</td><td>8.8.8.8</td><td>DNS</td><td>Запрос A-записи для www.example.com</td><td>75 B</td></tr>
@@ -43,6 +47,7 @@
       <tr><td>6</td><td>0.058s</td><td>192.168.1.10</td><td>203.0.113.10</td><td>HTTP</td><td>GET / HTTP/1.1</td><td>484 B</td></tr>
       <tr><td>7</td><td>0.076s</td><td>203.0.113.10</td><td>192.168.1.10</td><td>HTTP</td><td>HTTP/1.1 200 OK (text/html)</td><td>12.8 KB</td></tr>
     </table>
+    
     <h2>Вывод</h2>
     <ol>
       <li>Сначала <a href="dns.html">DNS</a> — узнать IP.</li>
