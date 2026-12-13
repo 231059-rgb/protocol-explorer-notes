@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>HTTP — Protocol Explorer</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #0f172a; color: #e2e8f0; line-height: 1.6; }
+h1 { color: #38bdf8; border-bottom: 2px solid #38bdf8; padding-bottom: 10px; }
+h2 { color: #7dd3fc; margin-top: 25px; }
+a { color: #38bdf8; text-decoration: none; } a:hover { text-decoration: underline; }
+nav { background: #1e293b; padding: 12px 20px; border-radius: 6px; margin-bottom: 25px; }
+nav a { margin-right: 15px; font-weight: 500; }
+ul { background: #1e293b; padding: 15px 15px 15px 35px; border-radius: 6px; }
+code { background: #334155; padding: 2px 6px; border-radius: 4px; }
+</style></head>
+<body>
+<nav>
+  <a href="index.html">🏠 Главная</a> <a href="osi.html">Модель OSI</a> <a href="http.html">HTTP</a> <a href="tcp.html">TCP</a> <a href="dns.html">DNS</a> <a href="flow.html">Поток пакетов</a>
+</nav>
+<h1>HTTP (HyperText Transfer Protocol)</h1>
+<h2>Основное</h2>
+<ul>
+<li><strong>Уровень:</strong> прикладной (Layer 7)</li>
+<li><strong>Порт по умолчанию:</strong> 80 (HTTPS — 443)</li>
+<li><strong>Транспорт:</strong> <a href="tcp.html">TCP</a></li>
+<li><strong>Формат данных:</strong> текст (заголовки + опциональное тело)</li>
+<li><strong>Методы:</strong> GET, POST, PUT, DELETE, HEAD</li>
+<li><strong>Стандарты:</strong> RFC 9110, RFC 9112</li>
+</ul>
+<h2>Как работает</h2>
+<p>Каждый обмен = один запрос + один ответ. Клиент запрашивает ресурс, сервер отвечает кодом состояния (<code>200 OK</code>), заголовками и телом.</p>
+<h2>Связи</h2>
+<ul>
+<li>Работает поверх <a href="tcp.html">TCP</a></li>
+<li>Перед запросом нужен <a href="dns.html">DNS-резолвинг</a></li>
+<li>Полный пример: <a href="flow.html">Поток HTTP-запроса</a></li>
+<li>Уровень в модели: <a href="osi.html">OSI</a></li>
+</ul>
+</body></html>
