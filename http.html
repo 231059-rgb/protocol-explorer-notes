@@ -1,37 +1,50 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta charset="UTF-8"><title>HTTP — Protocol Explorer</title>
+<head>
+<meta charset="UTF-8"><title>HTTP — Protocol Atlas</title>
 <style>
-body { font-family: system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #0f172a; color: #e2e8f0; line-height: 1.6; }
-h1 { color: #38bdf8; border-bottom: 2px solid #38bdf8; padding-bottom: 10px; }
-h2 { color: #7dd3fc; margin-top: 25px; }
-a { color: #38bdf8; text-decoration: none; } a:hover { text-decoration: underline; }
-nav { background: #1e293b; padding: 12px 20px; border-radius: 6px; margin-bottom: 25px; }
-nav a { margin-right: 15px; font-weight: 500; }
-ul { background: #1e293b; padding: 15px 15px 15px 35px; border-radius: 6px; }
-code { background: #334155; padding: 2px 6px; border-radius: 4px; }
+  :root { --bg: #fff0f5; --surface: #ffffff; --text: #4a2c3a; --text-muted: #8b6b7d; --accent: #ff69b4; --accent-dark: #db2777; --accent-light: #fbcfe8; --border: #f9a8d4; --shadow: rgba(219, 39, 119, 0.1); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.6; }
+  nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--accent-light); padding: 15px 20px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+  nav a { color: var(--text-muted); text-decoration: none; font-weight: 600; padding: 8px 16px; border-radius: 20px; transition: 0.3s; }
+  nav a:hover, nav a.active { color: #fff; background: var(--accent); box-shadow: 0 4px 10px var(--shadow); }
+  .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+  h1 { font-size: 2.5em; margin-bottom: 20px; color: var(--accent-dark); border-bottom: 3px dashed var(--accent-light); padding-bottom: 15px; }
+  h2 { font-size: 1.5em; margin: 25px 0 15px; color: var(--accent); }
+  .content-box { background: var(--surface); border: 2px solid var(--accent-light); border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px var(--shadow); margin-bottom: 30px; }
+  p { margin-bottom: 15px; color: var(--text-muted); }
+  ul { background: var(--bg); padding: 15px 15px 15px 35px; border-radius: 12px; margin-bottom: 20px; border: 1px solid var(--border); }
+  li { margin-bottom: 8px; }
+  code { background: var(--accent-light); color: var(--accent-dark); padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+  a { color: var(--accent); text-decoration: none; font-weight: bold; }
+  a:hover { color: var(--accent-dark); }
 </style></head>
 <body>
 <nav>
-  <a href="index.html">🏠 Главная</a> <a href="osi.html">Модель OSI</a> <a href="http.html">HTTP</a> <a href="tcp.html">TCP</a> <a href="dns.html">DNS</a> <a href="flow.html">Поток пакетов</a>
+  <a href="index.html">🏠 Главная</a> <a href="osi.html">Модель OSI</a> <a href="http.html" class="active">HTTP</a> <a href="tcp.html">TCP</a> <a href="dns.html">DNS</a> <a href="flow.html">Разбор пакетов</a>
 </nav>
-<h1>HTTP (HyperText Transfer Protocol)</h1>
-<h2>Основное</h2>
-<ul>
-<li><strong>Уровень:</strong> прикладной (Layer 7)</li>
-<li><strong>Порт по умолчанию:</strong> 80 (HTTPS — 443)</li>
-<li><strong>Транспорт:</strong> <a href="tcp.html">TCP</a></li>
-<li><strong>Формат данных:</strong> текст (заголовки + опциональное тело)</li>
-<li><strong>Методы:</strong> GET, POST, PUT, DELETE, HEAD</li>
-<li><strong>Стандарты:</strong> RFC 9110, RFC 9112</li>
-</ul>
-<h2>Как работает</h2>
-<p>Каждый обмен = один запрос + один ответ. Клиент запрашивает ресурс, сервер отвечает кодом состояния (<code>200 OK</code>), заголовками и телом.</p>
-<h2>Связи</h2>
-<ul>
-<li>Работает поверх <a href="tcp.html">TCP</a></li>
-<li>Перед запросом нужен <a href="dns.html">DNS-резолвинг</a></li>
-<li>Полный пример: <a href="flow.html">Поток HTTP-запроса</a></li>
-<li>Уровень в модели: <a href="osi.html">OSI</a></li>
-</ul>
+<div class="container">
+  <h1>HTTP (HyperText Transfer Protocol)</h1>
+  <div class="content-box">
+    <h2>Основное</h2>
+    <ul>
+      <li><strong>Уровень:</strong> прикладной (Layer 7)</li>
+      <li><strong>Порт по умолчанию:</strong> 80 (HTTPS — 443)</li>
+      <li><strong>Транспорт:</strong> <a href="tcp.html">TCP</a></li>
+      <li><strong>Формат данных:</strong> текст (заголовки + опциональное тело)</li>
+      <li><strong>Методы:</strong> GET, POST, PUT, DELETE, HEAD</li>
+      <li><strong>Стандарты:</strong> RFC 9110, RFC 9112</li>
+    </ul>
+    <h2>Как работает</h2>
+    <p>Каждый обмен = один запрос + один ответ. Клиент запрашивает ресурс, сервер отвечает кодом состояния (<code>200 OK</code>), заголовками и телом.</p>
+    <h2>Связи</h2>
+    <ul>
+      <li>Работает поверх <a href="tcp.html">TCP</a></li>
+      <li>Перед запросом нужен <a href="dns.html">DNS-резолвинг</a></li>
+      <li>Полный пример: <a href="flow.html">Поток HTTP-запроса</a></li>
+      <li>Уровень в модели: <a href="osi.html">OSI</a></li>
+    </ul>
+  </div>
+</div>
 </body></html>
