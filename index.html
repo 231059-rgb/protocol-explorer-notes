@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Protocol Explorer — База знаний</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #0f172a; color: #e2e8f0; line-height: 1.6; }
+  h1 { color: #38bdf8; border-bottom: 2px solid #38bdf8; padding-bottom: 10px; }
+  h2 { color: #7dd3fc; margin-top: 30px; }
+  a { color: #38bdf8; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .card { background: #1e293b; border-left: 4px solid #38bdf8; padding: 15px 20px; margin: 15px 0; border-radius: 6px; }
+  .card h3 { margin: 0 0 8px 0; color: #7dd3fc; }
+  .card p { margin: 0; color: #94a3b8; font-size: 0.95em; }
+  nav { background: #1e293b; padding: 12px 20px; border-radius: 6px; margin-bottom: 25px; }
+  nav a { margin-right: 15px; font-weight: 500; }
+  .badge { display: inline-block; background: #38bdf8; color: #0f172a; font-size: 0.75em; padding: 2px 8px; border-radius: 10px; font-weight: 700; margin-left: 8px; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">🏠 Главная</a>
+  <a href="osi.html">Модель OSI</a>
+  <a href="http.html">HTTP</a>
+  <a href="tcp.html">TCP</a>
+  <a href="dns.html">DNS</a>
+  <a href="flow.html">Поток пакетов</a>
+</nav>
+
+<h1>Protocol Explorer — База знаний</h1>
+<p>Структурированные заметки по материалам <a href="https://protocol-explorer-alpha.vercel.app/" target="_blank">Protocol Explorer</a>. Изучаем, как работает интернет: от DNS-запроса до HTTP-ответа.</p>
+
+<h2>📚 Заметки</h2>
+
+<div class="card">
+  <h3><a href="osi.html">Модель OSI</a></h3>
+  <p>Семиуровневая модель. HTTP — прикладной уровень (L7), TCP — транспортный (L4).</p>
+</div>
+
+<div class="card">
+  <h3><a href="http.html">HTTP — протокол веба</a></h3>
+  <p>Гипертекстовый протокол передачи. Порты 80/443, методы GET/POST, модель запрос-ответ.</p>
+</div>
+
+<div class="card">
+  <h3><a href="tcp.html">TCP — надёжная передача</a></h3>
+  <p>Транспортный протокол. Трёхстороннее рукопожатие (SYN → SYN-ACK → ACK).</p>
+</div>
+
+<div class="card">
+  <h3><a href="dns.html">DNS — доменные имена</a></h3>
+  <p>Система доменных имён. Превращает www.example.com в IP-адрес.</p>
+</div>
+
+<div class="card">
+  <h3><a href="flow.html">Поток HTTP-запроса <span class="badge">разбор</span></a></h3>
+  <p>Пошаговый разбор 7 пакетов из симулятора: DNS → TCP → HTTP.</p>
+</div>
+
+<h2>🔗 Как всё связано</h2>
+<p>Чтобы открыть сайт, браузер сначала делает <a href="dns.html">DNS-запрос</a> (узнаёт IP), затем устанавливает <a href="tcp.html">TCP-соединение</a>, и только потом отправляет <a href="http.html">HTTP-запрос</a>. Всё это происходит на фоне <a href="osi.html">модели OSI</a>. Полный разбор — в заметке <a href="flow.html">Поток HTTP-запроса</a>.</p>
+</body>
+</html>
