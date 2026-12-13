@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>Поток HTTP-запроса — Protocol Explorer</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; background: #0f172a; color: #e2e8f0; line-height: 1.6; }
+h1 { color: #38bdf8; border-bottom: 2px solid #38bdf8; padding-bottom: 10px; }
+h2 { color: #7dd3fc; margin-top: 25px; }
+a { color: #38bdf8; text-decoration: none; } a:hover { text-decoration: underline; }
+nav { background: #1e293b; padding: 12px 20px; border-radius: 6px; margin-bottom: 25px; }
+nav a { margin-right: 15px; font-weight: 500; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.9em; }
+th, td { padding: 8px; border: 1px solid #334155; text-align: left; }
+th { background: #1e293b; color: #7dd3fc; }
+tr:nth-child(even) { background: #1e293b; }
+</style></head>
+<body>
+<nav>
+  <a href="index.html">🏠 Главная</a> <a href="osi.html">Модель OSI</a> <a href="http.html">HTTP</a> <a href="tcp.html">TCP</a> <a href="dns.html">DNS</a> <a href="flow.html">Поток пакетов</a>
+</nav>
+<h1>Полный поток HTTP-запроса</h1>
+<p>Сценарий из симулятора: пользователь открывает <code>http://www.example.com</code>.<br>
+Клиент: <code>192.168.1.10</code>. DNS: <code>8.8.8.8</code>. Сервер: <code>203.0.113.10</code>.</p>
+<table>
+<tr><th>№</th><th>Время</th><th>Откуда</th><th>Куда</th><th>Протокол</th><th>Что происходит</th><th>Размер</th></tr>
+<tr><td>1</td><td>0.000s</td><td>192.168.1.10</td><td>8.8.8.8</td><td>DNS</td><td>Запрос A-записи для www.example.com</td><td>75 B</td></tr>
+<tr><td>2</td><td>0.012s</td><td>8.8.8.8</td><td>192.168.1.10</td><td>DNS</td><td>Ответ: A 203.0.113.10</td><td>91 B</td></tr>
+<tr><td>3</td><td>0.024s</td><td>192.168.1.10</td><td>203.0.113.10</td><td>TCP</td><td>SYN (начало рукопожатия)</td><td>66 B</td></tr>
+<tr><td>4</td><td>0.041s</td><td>203.0.113.10</td><td>192.168.1.10</td><td>TCP</td><td>SYN, ACK (ответ)</td><td>66 B</td></tr>
+<tr><td>5</td><td>0.058s</td><td>192.168.1.10</td><td>203.0.113.10</td><td>TCP</td><td>ACK (рукопожатие завершено)</td><td>60 B</td></tr>
+<tr><td>6</td><td>0.058s</td><td>192.168.1.10</td><td>203.0.113.10</td><td>HTTP</td><td>GET / HTTP/1.1</td><td>484 B</td></tr>
+<tr><td>7</td><td>0.076s</td><td>203.0.113.10</td><td>192.168.1.10</td><td>HTTP</td><td>HTTP/1.1 200 OK (text/html)</td><td>12.8 KB</td></tr>
+</table>
+<h2>Вывод</h2>
+<ol>
+<li>Сначала <a href="dns.html">DNS</a> — узнать IP.</li>
+<li>Потом <a href="tcp.html">TCP</a> — установить соединение.</li>
+<li>Потом <a href="http.html">HTTP</a> — запрос и ответ.</li>
+<li>Всё это — на фоне <a href="osi.html">модели OSI</a>.</li>
+</ol>
+</body></html>
