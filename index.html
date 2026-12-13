@@ -2,62 +2,149 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title>Protocol Explorer — База знаний</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocol Atlas — База знаний</title>
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #0f172a; color: #e2e8f0; line-height: 1.6; }
-  h1 { color: #38bdf8; border-bottom: 2px solid #38bdf8; padding-bottom: 10px; }
-  h2 { color: #7dd3fc; margin-top: 30px; }
-  a { color: #38bdf8; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .card { background: #1e293b; border-left: 4px solid #38bdf8; padding: 15px 20px; margin: 15px 0; border-radius: 6px; }
-  .card h3 { margin: 0 0 8px 0; color: #7dd3fc; }
-  .card p { margin: 0; color: #94a3b8; font-size: 0.95em; }
-  nav { background: #1e293b; padding: 12px 20px; border-radius: 6px; margin-bottom: 25px; }
-  nav a { margin-right: 15px; font-weight: 500; }
-  .badge { display: inline-block; background: #38bdf8; color: #0f172a; font-size: 0.75em; padding: 2px 8px; border-radius: 10px; font-weight: 700; margin-left: 8px; }
+  :root {
+    --bg: #0b1120;
+    --card-bg: #1e293b;
+    --text: #e2e8f0;
+    --accent: #38bdf8;
+    --accent-hover: #0ea5e9;
+    --border: #334155;
+  }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; margin: 0; padding: 0; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+  
+  /* Шапка */
+  header { text-align: center; padding: 50px 20px 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  h1 { font-size: 2.5em; margin-bottom: 10px; background: linear-gradient(to right, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .subtitle { color: #94a3b8; font-size: 1.1em; max-width: 700px; margin: 0 auto; }
+  
+  /* Статистика */
+  .stats { display: flex; justify-content: center; gap: 30px; margin-top: 30px; flex-wrap: wrap; }
+  .stat-item { text-align: center; }
+  .stat-number { display: block; font-size: 1.8em; font-weight: bold; color: var(--accent); }
+  .stat-label { font-size: 0.9em; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* Сетка карточек */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 40px; }
+  
+  /* Карточка */
+  .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 25px; transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.3); border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; margin-bottom: 15px; }
+  .card-icon { font-size: 1.5em; margin-right: 15px; }
+  .card h3 { margin: 0; color: var(--accent); font-size: 1.2em; }
+  .card p { color: #94a3b8; font-size: 0.95em; margin-bottom: 20px; flex-grow: 1; }
+  .card-link { display: inline-block; color: var(--accent); text-decoration: none; font-weight: 600; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); }
+  .card-link:hover { color: var(--accent-hover); }
+
+  /* Блок "Путь клика" */
+  .path-section { background: #0f172a; border: 1px solid var(--border); border-radius: 12px; padding: 30px; text-align: center; }
+  .path-section h2 { color: #818cf8; margin-top: 0; }
+  .path-steps { display: flex; justify-content: center; align-items: center; gap: 15px; flex-wrap: wrap; margin-top: 20px; }
+  .path-step { background: var(--card-bg); padding: 10px 20px; border-radius: 20px; border: 1px solid var(--border); font-weight: 500; }
+  .path-arrow { color: #64748b; font-size: 1.2em; }
+
+  /* Навигация */
+  nav { background: var(--card-bg); padding: 15px 20px; border-radius: 8px; margin-bottom: 30px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  nav a { color: var(--text); text-decoration: none; padding: 8px 16px; border-radius: 6px; transition: background 0.2s; font-weight: 500; }
+  nav a:hover, nav a.active { background: var(--accent); color: #0b1120; }
 </style>
 </head>
 <body>
-<nav>
-  <a href="index.html">🏠 Главная</a>
-  <a href="osi.html">Модель OSI</a>
-  <a href="http.html">HTTP</a>
-  <a href="tcp.html">TCP</a>
-  <a href="dns.html">DNS</a>
-  <a href="flow.html">Поток пакетов</a>
-</nav>
 
-<h1>Protocol Explorer — База знаний</h1>
-<p>Структурированные заметки по материалам <a href="https://protocol-explorer-alpha.vercel.app/" target="_blank">Protocol Explorer</a>. Изучаем, как работает интернет: от DNS-запроса до HTTP-ответа.</p>
+<div class="container">
+  <nav>
+    <a href="index.html" class="active">🏠 Главная</a>
+    <a href="osi.html">Модель OSI</a>
+    <a href="http.html">HTTP</a>
+    <a href="tcp.html">TCP</a>
+    <a href="dns.html">DNS</a>
+    <a href="flow.html">Поток пакетов</a>
+  </nav>
 
-<h2>📚 Заметки</h2>
+  <header>
+    <h1>Protocol Atlas</h1>
+    <p class="subtitle">Как устроен интернет — от DNS-запроса до HTTP-ответа. Все ключевые протоколы разложены по полочкам с пошаговым разбором пакетов.</p>
+    
+    <div class="stats">
+      <div class="stat-item"><span class="stat-number">5</span><span class="stat-label">Протоколов</span></div>
+      <div class="stat-item"><span class="stat-number">4</span><span class="stat-label">Уровня OSI</span></div>
+      <div class="stat-item"><span class="stat-number">7</span><span class="stat-label">Шагов пакета</span></div>
+      <div class="stat-item"><span class="stat-number">5</span><span class="stat-label">Тем для изучения</span></div>
+    </div>
+  </header>
 
-<div class="card">
-  <h3><a href="osi.html">Модель OSI</a></h3>
-  <p>Семиуровневая модель. HTTP — прикладной уровень (L7), TCP — транспортный (L4).</p>
+  <h2 style="color: #818cf8; text-align: center; margin-bottom: 20px;">📚 Тематические разделы</h2>
+
+  <div class="grid">
+    <!-- Карточка 1 -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🏗️</span>
+        <h3>Модель OSI</h3>
+      </div>
+      <p>Семиуровневая сетевая модель. Узнай, на каком уровне работает HTTP, TCP и где находится IP-адресация.</p>
+      <a href="osi.html" class="card-link">Изучить модель →</a>
+    </div>
+
+    <!-- Карточка 2 -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🌐</span>
+        <h3>HTTP — протокол веба</h3>
+      </div>
+      <p>Гипертекстовый протокол передачи. Порты 80/443, методы GET/POST, структура запросов и ответов с кодами состояний.</p>
+      <a href="http.html" class="card-link">Разобрать HTTP →</a>
+    </div>
+
+    <!-- Карточка 3 -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🔗</span>
+        <h3>TCP — надёжная передача</h3>
+      </div>
+      <p>Транспортный протокол. Установка соединения через трёхстороннее рукопожатие (SYN → SYN-ACK → ACK) и гарантия доставки.</p>
+      <a href="tcp.html" class="card-link">Изучить TCP →</a>
+    </div>
+
+    <!-- Карточка 4 -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">📖</span>
+        <h3>DNS — доменные имена</h3>
+      </div>
+      <p>Система доменных имён. Как браузер превращает www.example.com в IP-адрес 203.0.113.10.</p>
+      <a href="dns.html" class="card-link">Понять DNS →</a>
+    </div>
+
+    <!-- Карточка 5 -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">📦</span>
+        <h3>Поток HTTP-запроса</h3>
+      </div>
+      <p>Сквозной сценарий. Пошаговый разбор 7 пакетов из симулятора: от DNS-запроса до ответа 200 OK.</p>
+      <a href="flow.html" class="card-link">Смотреть разбор →</a>
+    </div>
+  </div>
+
+  <div class="path-section">
+    <h2>Путь одного клика</h2>
+    <p>Как браузер открывает <code>http://www.example.com</code> за доли секунды:</p>
+    <div class="path-steps">
+      <div class="path-step">DNS-запрос (узнать IP)</div>
+      <span class="path-arrow">→</span>
+      <div class="path-step">TCP-рукопожатие (SYN-ACK)</div>
+      <span class="path-arrow">→</span>
+      <div class="path-step">HTTP GET-запрос</div>
+      <span class="path-arrow">→</span>
+      <div class="path-step">Ответ 200 OK</div>
+    </div>
+  </div>
 </div>
 
-<div class="card">
-  <h3><a href="http.html">HTTP — протокол веба</a></h3>
-  <p>Гипертекстовый протокол передачи. Порты 80/443, методы GET/POST, модель запрос-ответ.</p>
-</div>
-
-<div class="card">
-  <h3><a href="tcp.html">TCP — надёжная передача</a></h3>
-  <p>Транспортный протокол. Трёхстороннее рукопожатие (SYN → SYN-ACK → ACK).</p>
-</div>
-
-<div class="card">
-  <h3><a href="dns.html">DNS — доменные имена</a></h3>
-  <p>Система доменных имён. Превращает www.example.com в IP-адрес.</p>
-</div>
-
-<div class="card">
-  <h3><a href="flow.html">Поток HTTP-запроса <span class="badge">разбор</span></a></h3>
-  <p>Пошаговый разбор 7 пакетов из симулятора: DNS → TCP → HTTP.</p>
-</div>
-
-<h2>🔗 Как всё связано</h2>
-<p>Чтобы открыть сайт, браузер сначала делает <a href="dns.html">DNS-запрос</a> (узнаёт IP), затем устанавливает <a href="tcp.html">TCP-соединение</a>, и только потом отправляет <a href="http.html">HTTP-запрос</a>. Всё это происходит на фоне <a href="osi.html">модели OSI</a>. Полный разбор — в заметке <a href="flow.html">Поток HTTP-запроса</a>.</p>
 </body>
 </html>
