@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>DNS — Protocol Explorer</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #0f172a; color: #e2e8f0; line-height: 1.6; }
+h1 { color: #38bdf8; border-bottom: 2px solid #38bdf8; padding-bottom: 10px; }
+h2 { color: #7dd3fc; margin-top: 25px; }
+a { color: #38bdf8; text-decoration: none; } a:hover { text-decoration: underline; }
+nav { background: #1e293b; padding: 12px 20px; border-radius: 6px; margin-bottom: 25px; }
+nav a { margin-right: 15px; font-weight: 500; }
+ul { background: #1e293b; padding: 15px 15px 15px 35px; border-radius: 6px; }
+code { background: #334155; padding: 2px 6px; border-radius: 4px; }
+</style></head>
+<body>
+<nav>
+  <a href="index.html">🏠 Главная</a> <a href="osi.html">Модель OSI</a> <a href="http.html">HTTP</a> <a href="tcp.html">TCP</a> <a href="dns.html">DNS</a> <a href="flow.html">Поток пакетов</a>
+</nav>
+<h1>DNS (Domain Name System)</h1>
+<h2>Основное</h2>
+<ul>
+<li><strong>Уровень:</strong> прикладной</li>
+<li><strong>Транспорт:</strong> обычно UDP (в симуляторе — пакеты 1–2)</li>
+<li><strong>Задача:</strong> превратить доменное имя в IP-адрес</li>
+</ul>
+<h2>Пример из симулятора</h2>
+<ul>
+<li>Запрос: <code>Standard query A www.example.com</code> (75 байт)</li>
+<li>Ответ: <code>Standard query response A 203.0.113.10</code> (91 байт)</li>
+</ul>
+<h2>Связи</h2>
+<ul>
+<li>Предшествует <a href="http.html">HTTP</a>-запросу</li>
+<li>Подробный разбор: <a href="flow.html">Поток HTTP-запроса</a></li>
+<li>Уровень в модели: <a href="osi.html">OSI</a></li>
+</ul>
+</body></html>
